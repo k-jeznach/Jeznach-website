@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for a new weather reading every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=weather-publisher.service
+
+[Install]
+WantedBy=timers.target

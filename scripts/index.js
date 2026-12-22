@@ -56,7 +56,7 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   revealTargets.forEach((target) => revealObserver.observe(target));
 }
 
-const navLinks = [...document.querySelectorAll(".nav-links a")];
+const navLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
 const observedSections = navLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
@@ -76,23 +76,3 @@ if ("IntersectionObserver" in window) {
 
   observedSections.forEach((section) => navObserver.observe(section));
 }
-
-const themeToggle = document.getElementById("theme-toggle");
-const themeLabel = themeToggle.querySelector(".theme-label");
-const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-function updateThemeControl() {
-  const isDark = document.documentElement.dataset.theme === "dark";
-  themeLabel.textContent = isDark ? "Light" : "Dark";
-  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
-  themeMeta.setAttribute("content", isDark ? "#12191f" : "#f5f6f7");
-}
-
-updateThemeControl();
-
-themeToggle.addEventListener("click", () => {
-  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = nextTheme;
-  localStorage.setItem("site-theme", nextTheme);
-  updateThemeControl();
-});

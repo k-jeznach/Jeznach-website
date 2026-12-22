@@ -1,0 +1,15 @@
+[Unit]
+Description=Publish latest weather reading to the public dashboard
+Wants=network-online.target
+After=network-online.target pogoda.service
+
+[Service]
+Type=oneshot
+User=konrad
+WorkingDirectory=/opt/weather-publisher
+EnvironmentFile=/etc/weather-publisher.conf
+ExecStart=/usr/bin/python3 -B /opt/weather-publisher/publish_weather.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

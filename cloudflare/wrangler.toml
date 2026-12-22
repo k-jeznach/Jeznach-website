@@ -1,0 +1,9 @@
+name = "jeznach-weather-api"
+main = "worker.js"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jeznach-weather-data"
+database_id = "1a315c7f-8479-42aa-bd76-0933d8b2d1a9"

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A BME680 and ESP32 weather station designed and built end to end by Konrad Jeznach, with solar power, custom firmware, and a Flask Python server on Proxmox.">
+  <meta name="weather-api-url" content="https://jeznach-weather-api.weather-konrad.workers.dev/api/weather">
+  <meta name="theme-color" content="#12191f">
+  <title>Solar-Powered Weather Station — Konrad Jeznach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../scripts/theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/weather.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page-shell" id="top">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Konrad Jeznach, home">
+        <span class="brand-name">Konrad Jeznach</span>
+        <span class="brand-role">Firmware &amp; Low-Level Software Engineer</span>
+      </a>
+      <div class="nav-links">
+        <a href="../#about">Profile</a>
+        <a href="../#experience">Experience</a>
+        <a href="#telemetry" aria-current="page">Station data</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-contact" href="https://www.linkedin.com/in/konrad-jeznach-45023615a/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </nav>
+
+    <main id="main-content" class="weather-page">
+      <section class="project-hero" aria-labelledby="project-title">
+        <div class="project-intro">
+          <p class="project-eyebrow">Personal project <span>·</span> Embedded systems</p>
+          <h1 id="project-title">A weather station<br>powered by <em>the sun.</em></h1>
+          <p class="project-summary">Designed and built by me from the weather-sealed enclosure and electronics to the ESP32 firmware and Debian-based Proxmox home server. The ESP32 collects data from a BME680 sensor and reports it every 30 minutes to a Python server using Flask and a database.</p>
+          <a class="project-back-link" href="../">← Back to portfolio</a>
+        </div>
+        <aside class="architecture-panel" aria-label="Weather station system overview">
+          <div class="architecture-heading">
+            <span>System overview</span>
+            <span>30-minute cycle</span>
+          </div>
+          <div class="architecture-flow">
+            <div class="architecture-node">
+              <span class="node-type">Power</span>
+              <strong>Photovoltaic panel<br>+ LiPo battery</strong>
+            </div>
+            <div class="architecture-connector">
+              <span>Power</span>
+              <i aria-hidden="true"></i>
+            </div>
+            <div class="architecture-node architecture-node-primary">
+              <span class="node-type">Weather station</span>
+              <strong>ESP32</strong>
+              <small>BME680 sensor · every 30 min</small>
+            </div>
+            <div class="architecture-connector">
+              <span>Readings · every 30 min</span>
+              <i aria-hidden="true"></i>
+            </div>
+            <div class="architecture-node">
+              <span class="node-type">Home server</span>
+              <strong>Proxmox</strong>
+              <small>Receives station data</small>
+            </div>
+          </div>
+          <p class="architecture-caption">A compact field device connected to local home-lab infrastructure.</p>
+        </aside>
+      </section>
+
+      <section class="telemetry-section" id="telemetry" aria-labelledby="telemetry-title">
+        <div class="telemetry-heading">
+          <div>
+            <p class="project-section-label">Live station data</p>
+            <h2 id="telemetry-title">Current weather in Gdańsk, Matarnia</h2>
+            <p class="telemetry-intro">Live readings from my weather station, updated every 30 minutes.</p>
+          </div>
+          <p class="snapshot-label" aria-live="polite"><span></span><span class="snapshot-text">Loading live readings...</span></p>
+        </div>
+
+        <div class="reading-grid" aria-label="Current weather station readings">
+          <article class="reading reading-temperature" data-field="temperature">
+            <h3>Temperature</h3>
+            <p><strong>7.0</strong><span>°C</span></p>
+          </article>
+          <article class="reading reading-humidity" data-field="humidity">
+            <h3>Humidity</h3>
+            <p><strong>97.9</strong><span>%</span></p>
+          </article>
+          <article class="reading reading-pressure" data-field="pressure">
+            <h3>Pressure</h3>
+            <p><strong>1014.2</strong><span>hPa</span></p>
+          </article>
+          <article class="reading reading-battery" data-field="battery">
+            <h3>Battery</h3>
+            <p><strong>3.93</strong><span>V</span></p>
+          </article>
+        </div>
+
+        <div class="chart-grid" aria-label="Weather station readings over the last 24 hours">
+          <figure class="chart-panel chart-temperature" data-field="temperature">
+            <figcaption><span>Temperature</span><span>24 hours</span></figcaption>
+            <svg viewBox="0 0 640 190" role="img" aria-label="Temperature readings over the last 24 hours">
+              <path class="chart-grid-lines" d="M16 28H624M16 68H624M16 108H624M16 148H624M16 168H624"></path>
+              <polygon class="chart-area" points="16,30 40,52 64,75 88,78 112,80 136,103 160,116 184,123 208,129 232,134 256,145 280,151 304,163 328,171 352,161 376,150 400,94 424,72 448,64 472,58 496,95 520,108 544,96 568,101 592,112 624,105 624,168 16,168"></polygon>
+              <polyline class="chart-line" points="16,30 40,52 64,75 88,78 112,80 136,103 160,116 184,123 208,129 232,134 256,145 280,151 304,163 328,171 352,161 376,150 400,94 424,72 448,64 472,58 496,95 520,108 544,96 568,101 592,112 624,105"></polyline>
+            </svg>
+            <div class="chart-range"><span class="range-min">Min 6.5 °C</span><span class="range-max">Max 7.9 °C</span></div>
+          </figure>
+
+          <figure class="chart-panel chart-humidity" data-field="humidity">
+            <figcaption><span>Humidity</span><span>24 hours</span></figcaption>
+            <svg viewBox="0 0 640 190" role="img" aria-label="Humidity readings over the last 24 hours">
+              <path class="chart-grid-lines" d="M16 28H624M16 68H624M16 108H624M16 148H624M16 168H624"></path>
+              <polygon class="chart-area" points="16,160 40,135 64,105 88,94 112,79 136,77 160,82 184,91 208,89 232,96 256,88 280,83 304,99 328,59 352,69 376,83 400,67 424,82 448,107 472,112 496,119 520,62 544,38 568,45 592,40 624,18 624,168 16,168"></polygon>
+              <polyline class="chart-line" points="16,160 40,135 64,105 88,94 112,79 136,77 160,82 184,91 208,89 232,96 256,88 280,83 304,99 328,59 352,69 376,83 400,67 424,82 448,107 472,112 496,119 520,62 544,38 568,45 592,40 624,18"></polyline>
+            </svg>
+            <div class="chart-range"><span class="range-min">Min 92.2 %</span><span class="range-max">Max 97.9 %</span></div>
+          </figure>
+
+          <figure class="chart-panel chart-pressure" data-field="pressure">
+            <figcaption><span>Pressure</span><span>24 hours</span></figcaption>
+            <svg viewBox="0 0 640 190" role="img" aria-label="Pressure readings over the last 24 hours">
+              <path class="chart-grid-lines" d="M16 28H624M16 68H624M16 108H624M16 148H624M16 168H624"></path>
+              <polygon class="chart-area" points="16,158 40,151 64,144 88,135 112,130 136,125 160,117 184,121 208,112 232,108 256,110 280,101 304,98 328,93 352,82 376,79 400,68 424,62 448,52 472,55 496,44 520,40 544,35 568,27 592,20 624,13 624,168 16,168"></polygon>
+              <polyline class="chart-line" points="16,158 40,151 64,144 88,135 112,130 136,125 160,117 184,121 208,112 232,108 256,110 280,101 304,98 328,93 352,82 376,79 400,68 424,62 448,52 472,55 496,44 520,40 544,35 568,27 592,20 624,13"></polyline>
+            </svg>
+            <div class="chart-range"><span class="range-min">Min 1006.8 hPa</span><span class="range-max">Max 1014.2 hPa</span></div>
+          </figure>
+
+          <figure class="chart-panel chart-battery" data-field="battery">
+            <figcaption><span>Battery</span><span>24 hours</span></figcaption>
+            <svg viewBox="0 0 640 190" role="img" aria-label="Battery voltage readings over the last 24 hours">
+              <path class="chart-grid-lines" d="M16 28H624M16 68H624M16 108H624M16 148H624M16 168H624"></path>
+              <polygon class="chart-area" points="16,113 40,106 64,115 88,92 112,116 136,20 160,115 184,102 208,108 232,108 256,108 280,108 304,108 328,108 352,108 376,108 400,108 424,145 448,121 472,138 496,150 520,128 544,148 568,126 592,146 624,130 624,168 16,168"></polygon>
+              <polyline class="chart-line" points="16,113 40,106 64,115 88,92 112,116 136,20 160,115 184,102 208,108 232,108 256,108 280,108 304,108 328,108 352,108 376,108 400,108 424,145 448,121 472,138 496,150 520,128 544,148 568,126 592,146 624,130"></polyline>
+            </svg>
+            <div class="chart-range"><span class="range-min">Min 3.92 V</span><span class="range-max">Max 3.94 V</span></div>
+          </figure>
+        </div>
+
+        <p class="telemetry-note" id="telemetry-note">Loading live readings from the station. New measurements are collected every 30 minutes.</p>
+      </section>
+
+      <section class="project-section" id="overview">
+        <div class="project-section-heading">
+          <p>Project overview</p>
+          <h2>Independent power.<br>Local infrastructure.</h2>
+        </div>
+        <div class="project-copy">
+          <p>I designed and built the complete system myself, including the weather-sealed enclosure, electronics with a BME680 sensor, ESP32 firmware, and the Debian-based home server running on Proxmox.</p>
+          <p>The station is powered by a photovoltaic panel and LiPo battery, takes measurements every 30 minutes, and sends them to a Python server built with Flask. A database on the home server handles the incoming readings, completing the system from the outdoor device to local data storage.</p>
+        </div>
+      </section>
+
+      <section class="project-specs" aria-label="Project details">
+        <div class="spec-heading">
+          <p>At a glance</p>
+        </div>
+        <dl class="spec-list">
+          <div>
+            <dt>Controller</dt>
+            <dd>ESP32</dd>
+          </div>
+          <div>
+            <dt>Weather sensor</dt>
+            <dd>BME680</dd>
+          </div>
+          <div>
+            <dt>Measurement &amp; communication interval</dt>
+            <dd>Every 30 minutes</dd>
+          </div>
+          <div>
+            <dt>Power</dt>
+            <dd>Photovoltaic panel + LiPo battery</dd>
+          </div>
+          <div>
+            <dt>Home infrastructure</dt>
+            <dd>Debian-based Proxmox home server</dd>
+          </div>
+          <div>
+            <dt>Server stack</dt>
+            <dd>Python server · Flask · Database</dd>
+          </div>
+          <div>
+            <dt>Designed &amp; built</dt>
+            <dd>Enclosure, electronics, firmware, and server</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="project-footer-cta">
+        <p>Embedded systems · Power-aware design · Home lab</p>
+        <a href="../#experience">More about my work <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Konrad Jeznach</p>
+      <p>Firmware · Validation · Platform engineering</p>
+    </footer>
+  </div>
+  <script src="dashboard.js" defer></script>
+</body>
+</html>

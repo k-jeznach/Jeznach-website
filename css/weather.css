@@ -1,0 +1,353 @@
+.weather-page {
+  --project-panel: #1a252d;
+  --project-line: #45545e;
+  --project-secondary: #9eabb3;
+}
+
+.project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+  align-items: center;
+  gap: 7%;
+  min-height: 650px;
+  padding: 82px 8%;
+  border-bottom: 1px solid var(--line);
+}
+.project-intro { max-width: 560px; }
+.project-eyebrow,
+.project-section-heading > p,
+.spec-heading > p {
+  color: var(--accent);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.project-eyebrow { margin-bottom: 26px; }
+.project-eyebrow span { padding: 0 5px; color: var(--subtle); }
+.project-intro h1 {
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+  font-weight: 600;
+}
+.project-intro h1 em {
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.project-summary {
+  max-width: 500px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.project-back-link {
+  display: inline-block;
+  margin-top: 30px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.project-back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.telemetry-section {
+  padding: 82px 8%;
+  border-bottom: 1px solid var(--line);
+}
+.telemetry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 34px;
+}
+.project-section-label {
+  color: var(--accent);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.telemetry-heading h2 {
+  margin-top: 12px;
+  font-size: clamp(30px, 3.4vw, 44px);
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.telemetry-intro { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.snapshot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.snapshot-label span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d3a266;
+}
+.snapshot-label .snapshot-text { width: auto; height: auto; border-radius: 0; background: none; }
+.snapshot-label.is-live > span:first-child { background: #83b98a; }
+.snapshot-label.is-error > span:first-child { background: #d98779; }
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.reading { padding: 18px 22px 20px; border-right: 1px solid var(--line); }
+.reading:first-child { padding-left: 0; }
+.reading:last-child { padding-right: 0; border-right: 0; }
+.reading h3 {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.reading p { display: flex; align-items: baseline; gap: 5px; }
+.reading strong { font-size: clamp(27px, 3vw, 38px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; }
+.reading p > span { color: var(--muted); font-size: 15px; }
+.reading-temperature strong { color: #e58b70; }
+.reading-humidity strong { color: #70badd; }
+.reading-pressure strong { color: #8dbd83; }
+.reading-battery strong { color: #e1ad62; }
+
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.chart-panel {
+  min-width: 0;
+  padding: 18px 20px 14px;
+  background: var(--project-panel);
+  border: 1px solid var(--line);
+}
+.chart-panel figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.chart-panel figcaption span:last-child { color: var(--muted); font-size: 12px; }
+.chart-panel svg { display: block; width: 100%; height: auto; margin-top: 12px; overflow: visible; }
+.chart-grid-lines { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 5; }
+.chart-area { opacity: 0.13; }
+.chart-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.chart-temperature .chart-line { stroke: #e58b70; }
+.chart-temperature .chart-area { fill: #e58b70; }
+.chart-humidity .chart-line { stroke: #70badd; }
+.chart-humidity .chart-area { fill: #70badd; }
+.chart-pressure .chart-line { stroke: #8dbd83; }
+.chart-pressure .chart-area { fill: #8dbd83; }
+.chart-battery .chart-line { stroke: #e1ad62; }
+.chart-battery .chart-area { fill: #e1ad62; }
+.chart-range { display: flex; justify-content: space-between; gap: 14px; font-size: 13px; }
+.chart-range span:first-child { color: var(--accent); }
+.chart-range span:last-child { color: var(--muted); text-align: right; }
+.telemetry-note {
+  max-width: 850px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.architecture-panel {
+  padding: 25px 26px 20px;
+  background: var(--deep);
+  border: 1px solid var(--line);
+}
+.architecture-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--project-line);
+  color: var(--project-secondary);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.architecture-heading span:last-child { color: var(--accent); }
+.architecture-flow {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 58px minmax(130px, 1fr) 75px minmax(130px, 1fr);
+  align-items: center;
+  padding: 34px 0 27px;
+}
+.architecture-node {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+  border: 1px solid var(--project-line);
+  background: var(--project-panel);
+}
+.architecture-node-primary { border-color: var(--accent); }
+.node-type {
+  margin-bottom: 17px;
+  color: var(--accent);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.architecture-node strong {
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.architecture-node small { margin-top: 8px; color: var(--project-secondary); font-size: 10px; line-height: 1.5; }
+.architecture-connector {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  color: var(--project-secondary);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8px;
+  text-align: center;
+}
+.architecture-connector i {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--project-line);
+}
+.architecture-connector i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+.architecture-caption {
+  padding-top: 15px;
+  border-top: 1px solid var(--project-line);
+  color: var(--project-secondary);
+  font-size: 11px;
+}
+
+.project-section {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 8%;
+  padding: 92px 10%;
+  border-bottom: 1px solid var(--line);
+}
+.project-section-heading h2 {
+  margin-top: 20px;
+  font-size: clamp(32px, 3.7vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+.project-copy { max-width: 630px; }
+.project-copy p { color: var(--muted); font-size: 15px; line-height: 1.85; }
+.project-copy p + p { margin-top: 18px; }
+
+.project-specs {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 8%;
+  padding: 70px 10%;
+  background: var(--contact-surface);
+  border-bottom: 1px solid var(--line);
+}
+.spec-list { border-top: 1px solid var(--line); }
+.spec-list > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.spec-list dt { color: var(--muted); font-size: 13px; }
+.spec-list dd { color: var(--ink); font-size: 14px; font-weight: 600; }
+
+.project-footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 10%;
+}
+.project-footer-cta p {
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.project-footer-cta a { color: var(--accent); font-size: 13px; font-weight: 700; }
+.project-footer-cta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.project-footer-cta a span { margin-left: 5px; }
+
+:root[data-theme="light"] .weather-page {
+  --project-panel: #f8fafb;
+  --project-line: #cbd4da;
+  --project-secondary: #687681;
+}
+
+@media (max-width: 1050px) {
+  .project-hero { grid-template-columns: 1fr; gap: 48px; padding: 72px 8%; }
+  .project-intro { max-width: 720px; }
+  .architecture-panel { width: 100%; }
+  .telemetry-section { padding-left: 8%; padding-right: 8%; }
+  .project-section, .project-specs { padding-left: 8%; padding-right: 8%; }
+}
+
+@media (max-width: 700px) {
+  .project-hero { gap: 38px; padding: 56px 24px; }
+  .project-eyebrow { font-size: 9px; }
+  .project-intro h1 { font-size: clamp(42px, 11vw, 58px); }
+  .project-summary { font-size: 15px; }
+  .architecture-panel { padding: 19px 16px 16px; }
+  .telemetry-section { padding: 58px 24px; }
+  .telemetry-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .telemetry-intro { max-width: 400px; line-height: 1.7; }
+  .reading-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reading { padding: 16px 12px; border-bottom: 1px solid var(--line); }
+  .reading:nth-child(odd) { padding-left: 0; }
+  .reading:nth-child(even) { padding-right: 0; border-right: 0; }
+  .reading:nth-child(n + 3) { border-bottom: 0; }
+  .reading strong { font-size: 32px; }
+  .chart-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+  .chart-panel { padding: 16px 14px 13px; }
+  .chart-range { font-size: 12px; }
+  .telemetry-note { font-size: 13px; }
+  .architecture-flow { grid-template-columns: 1fr; gap: 0; padding: 20px 0; }
+  .architecture-node { min-height: 116px; padding: 16px 18px; }
+  .node-type { margin-bottom: 9px; }
+  .architecture-connector { min-height: 56px; gap: 4px; }
+  .architecture-connector i { width: 1px; height: 25px; }
+  .architecture-connector i::after {
+    right: -3px;
+    top: auto;
+    bottom: 0;
+    transform: rotate(135deg);
+  }
+  .project-section, .project-specs { grid-template-columns: 1fr; gap: 30px; padding: 58px 24px; }
+  .project-section-heading h2 { margin-top: 14px; }
+  .spec-list > div { grid-template-columns: 1fr; gap: 6px; }
+  .project-footer-cta { align-items: flex-start; flex-direction: column; padding: 26px 24px; }
+}
