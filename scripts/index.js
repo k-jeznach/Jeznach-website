@@ -1,83 +1,98 @@
-let commitX = 120;
-let commitY = 50;
-
-const careerCommits = [
-  { id: 4, company: "Intel Corporation", position: "Cloud/Embedded Software Development Engineer", date: "Nov 2023 - Now", x: commitX, y: commitY },
-  { id: 3, company: "ISMA Controlli", position: "Embedded Software Engineer", date: "Sep 2023 - Oct 2023", x: commitX, y: commitY += 100 },
-  { id: 2, company: "Intel Corporation", position: "Cloud/Embedded Software Development Engineer", date: "Nov 2021 - Aug 2022", x: commitX, y: commitY += 100 },
-  { id: 1, company: "Security and Defense Technologies Center at GUT", position: "Embedded Software Engineer", date: "Jun 2020 - Nov 2021", x: commitX, y: commitY += 100 },
+const career = [
+  {
+    company: "Intel Corporation",
+    position: "System / Embedded Software Development Engineer",
+    date: "Nov 2023 - Now"
+  },
+  {
+    company: "ISMA Controlli",
+    position: "Embedded Software Engineer",
+    date: "Sep 2023 - Oct 2023"
+  },
+  {
+    company: "Intel Corporation",
+    position: "Cloud / Embedded Software Development Engineer",
+    date: "Nov 2021 - Aug 2022"
+  },
+  {
+    company: "Security and Defense Technologies Center at Gdańsk University of Technology",
+    position: "Embedded Software Engineer",
+    date: "Jun 2020 - Nov 2021"
+  }
 ];
 
-const svg = document.getElementById("commit-graph");
+const timeline = document.getElementById("career-timeline");
 
-// Create a tooltip element and add it to the document body
-const tooltip = document.createElement("div");
-tooltip.classList.add("tooltip");
-document.body.appendChild(tooltip);
+career.forEach((role) => {
+  const item = document.createElement("article");
+  item.className = "timeline-item";
+  item.innerHTML = `
+    <span class="timeline-node" aria-hidden="true"></span>
+    <div class="timeline-main">
+      <h3>${role.company}</h3>
+      <p>${role.position}</p>
+    </div>
+    <time class="timeline-date">${role.date}</time>
+  `;
+  timeline.appendChild(item);
+});
 
-// Draw branches (connecting lines between commits)
-for (let i = 0; i < careerCommits.length - 1; i++) {
-  const start = careerCommits[i];
-  const end = careerCommits[i + 1];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealTargets = document.querySelectorAll(
+  ".section-heading, .about-grid, .timeline-item, .skill-row, .contact-section"
+);
 
-  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-  line.setAttribute("x1", start.x);
-  line.setAttribute("y1", start.y);
-  line.setAttribute("x2", end.x);
-  line.setAttribute("y2", end.y);
-  line.classList.add("commit-branch");
+if (!reduceMotion && "IntersectionObserver" in window) {
+  revealTargets.forEach((target) => target.classList.add("reveal"));
 
-  if (i === 0) {
-    const futureLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    futureLine.setAttribute("x1", start.x);
-    futureLine.setAttribute("y1", start.y);
-    futureLine.setAttribute("x2", end.x);
-    futureLine.setAttribute("y2", start.y - 50);
-    futureLine.classList.add("commit-future");
-    svg.appendChild(futureLine);
-  }
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
 
-  svg.appendChild(line);
+  revealTargets.forEach((target) => revealObserver.observe(target));
 }
 
-// Draw commit nodes
-careerCommits.forEach((commit) => {
-  const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  circle.setAttribute("cx", commit.x);
-  circle.setAttribute("cy", commit.y);
-  circle.setAttribute("r", 10);
-  circle.classList.add("commit-node");
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const observedSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
 
-  const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-  text.setAttribute("x", commit.x + 15);
-  text.setAttribute("y", commit.y + 5);
-  text.classList.add("commit-label");
-  text.textContent = commit.company;
+if ("IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-  svg.appendChild(circle);
-  svg.appendChild(text);
+    if (!visible) return;
+    navLinks.forEach((link) => {
+      const active = link.getAttribute("href") === `#${visible.target.id}`;
+      link.toggleAttribute("aria-current", active);
+    });
+  }, { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.25, 0.5] });
 
-  // Show tooltip and hide label on hover
-  circle.addEventListener("mouseenter", (event) => {
-    const cx = parseFloat(circle.getAttribute("cx"));
-    const cy = parseFloat(circle.getAttribute("cy"));
-    const svgBBox = svg.getBoundingClientRect();
+  observedSections.forEach((section) => navObserver.observe(section));
+}
 
-    text.style.display = "none";
+const themeToggle = document.getElementById("theme-toggle");
+const themeLabel = themeToggle.querySelector(".theme-label");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-    // Update tooltip content and position
-    tooltip.textContent = `${commit.company} - ${commit.position} (${commit.date})`;
-    tooltip.style.left = `${cx + 35}px`; // Position the tooltip next to the circle
-    tooltip.style.top = `${cy + svgBBox.top - 20}px`;  // Slight offset for better appearance
-    tooltip.style.display = "block";    // Show tooltip
+function updateThemeControl() {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeLabel.textContent = isDark ? "Light" : "Dark";
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+  themeMeta.setAttribute("content", isDark ? "#12191f" : "#f5f6f7");
+}
 
-    console.log(`sbgx: ${svgBBox.left}, svgy: ${svgBBox.top}`);
-    console.log(`cx: ${cx}, cy: ${cy}`);
-  });
+updateThemeControl();
 
-  // Hide tooltip and show label on mouse leave
-  circle.addEventListener("mouseleave", () => {
-    text.style.display = "block";
-    tooltip.style.display = "none"; // Hide tooltip
-  });
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nextTheme;
+  localStorage.setItem("site-theme", nextTheme);
+  updateThemeControl();
 });

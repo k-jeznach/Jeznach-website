@@ -1,44 +1,135 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KONRAD jeznach.dev</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta name="description" content="Konrad Jeznach — firmware and low-level software engineer focused on post-silicon validation, platform bring-up, and power management.">
+  <meta name="theme-color" content="#12191f">
+  <title>Konrad Jeznach — Firmware &amp; Low-Level Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem("site-theme");
+      if (savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header>
-    <h1>Konrad Jeznach</h1><h2>Embedded Software Development Engineer</h2>
-  </header>
-  <main>
-    <section id="about-me">
-      <h2>About me</h2>
-      <p>I am passionate about programming microcontrollers. In my professional career, I primarily program in C and Assembly, while continuously exploring new technologies. Currently, I am focusing on the Rust programming language and experimenting with artificial intelligence by running models on microcontrollers in my spare time. Additionally, I have experience with STM32 and legacy AVR cores.</p>
-    </section>
-    <section id="experience">
-        <h2>Career Graph</h2>
-        <svg id="commit-graph" width="800" height="400"></svg>
-    </section>
-    <section id="technologies">
-      <h2>Technologies I am familiar with</h2>
-      <p>C/C++ programming language</p>
-      <p>Altium Designer and easyEDA for PCB prototyping</p>
-      <p>STM32, Xtensa and Texas Instruments DSP microcontrollers</p>
-      <p>ARM architecture</p>
-    </section>
-    <section id="contact">
-      <h2>Contact</h2>
-    <p>If you'd like to connect or stay in touch, feel free to reach out to me on LinkedIn
-        <a href="https://www.linkedin.com/in/konrad-jeznach-45023615a/" target="_blank" title="Visit my LinkedIn profile">
-            <i class="fab fa-linkedin" style="font-size: 20px;"></i>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page-shell" id="top">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Konrad Jeznach, home">
+        <span class="brand-name">Konrad Jeznach</span>
+        <span class="brand-role">Firmware &amp; Low-Level Software Engineer</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#technologies">Technical skills</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-contact" href="https://www.linkedin.com/in/konrad-jeznach-45023615a/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Embedded systems <span>/</span> Post-silicon validation <span>/</span> Power management</p>
+          <h1 id="hero-title">Engineering<br><span>at the silicon boundary.</span></h1>
+          <p class="hero-role">Konrad Jeznach <span>·</span> Firmware and Low-Level Software Engineer</p>
+          <p class="hero-description">I work across hardware, firmware, and software to validate platforms, investigate complex system behavior, and improve power efficiency in Intel Xeon CPUs.</p>
+          <div class="hero-actions">
+            <a class="text-link" href="#experience">Professional experience <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://www.linkedin.com/in/konrad-jeznach-45023615a/" target="_blank" rel="noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="hero-details" aria-label="Current role and focus">
+          <p class="details-label">Current role</p>
+          <h2>Intel Corporation</h2>
+          <p class="details-role">System / Embedded Software Development Engineer</p>
+          <div class="details-row">
+            <span>Focus</span>
+            <p>Xeon power management<br>Server platform validation</p>
+          </div>
+          <div class="details-row">
+            <span>Approach</span>
+            <p>Low-level debug<br>Automation &amp; root-cause analysis</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section about-section" id="about">
+        <div class="section-heading">
+          <h2>Profile</h2>
+        </div>
+        <div class="about-grid">
+          <p class="about-lead">Turning complex, intermittent issues into repeatable and debuggable scenarios.</p>
+          <div class="about-copy">
+            <p>I am a firmware and low-level software engineer with a strong background in embedded systems, post-silicon validation, platform bring-up, and hardware/software debugging.</p>
+            <p>At Intel, I design and optimize power management solutions to improve energy efficiency and performance in Xeon CPUs. I also specialize in post-silicon validation and debug of Intel server platforms, focusing on firmware behavior, OSPL validation, power and performance characterization, and low-level debug techniques.</p>
+            <p>I use automation, data-driven investigation, and deep analysis of platform behavior to make complex issues reproducible and expand the team's debugging capabilities. I also enjoy building proof-of-concept systems and custom hardware projects, from architecture and PCB design through firmware, bring-up, validation, and debug.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section experience-section" id="experience">
+        <div class="section-heading">
+          <h2>Experience</h2>
+        </div>
+        <div class="timeline" id="career-timeline"></div>
+      </section>
+
+      <section class="section tech-section" id="technologies">
+        <div class="section-heading">
+          <h2>Technical skills</h2>
+        </div>
+        <div class="skills-list">
+          <div class="skill-row">
+            <h3>Languages</h3>
+            <p>C <span>·</span> Assembly <span>·</span> Python <span>·</span> C++ <span>·</span> Rust</p>
+          </div>
+          <div class="skill-row">
+            <h3>Platforms</h3>
+            <p>Intel Xeon <span>·</span> STM32 <span>·</span> RP2040 / RP2350 <span>·</span> Raspberry Pi Pico</p>
+          </div>
+          <div class="skill-row">
+            <h3>Hardware design</h3>
+            <p>System architecture <span>·</span> Schematic design <span>·</span> PCB design <span>·</span> Board bring-up</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div>
+          <p class="contact-kicker">Contact</p>
+          <h2>Professional connections</h2>
+        </div>
+        <p class="contact-copy">For professional inquiries and technical conversations, connect with me on LinkedIn.</p>
+        <a class="contact-link" href="https://www.linkedin.com/in/konrad-jeznach-45023615a/" target="_blank" rel="noreferrer">
+          View LinkedIn profile <span aria-hidden="true">↗</span>
         </a>
-    </p>
-    </section>
-  </main>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Konrad Jeznach</p>
+      <p>Firmware · Validation · Platform engineering</p>
+    </footer>
+  </div>
   <script src="scripts/index.js"></script>
-  <footer>
-    <p>&copy; 2025 Konrad Jeznach</p>
-  </footer>
 </body>
 </html>
