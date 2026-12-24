@@ -43,9 +43,329 @@
     </nav>
 
     <main id="main-content" class="weather-page">
+      <div class="project-feature">
+        <p class="project-eyebrow">Personal project <span>·</span> Embedded systems</p>
+        <section class="pixel-outlook" aria-labelledby="pixel-outlook-title">
+          <div class="pixel-outlook-heading">
+            <div>
+              <p class="project-section-label">Station-based outlook</p>
+              <p class="pixel-outlook-title" id="pixel-outlook-title">A hint from the recent weather trend</p>
+            </div>
+            <p class="pixel-outlook-source">Based on station data · no online forecast</p>
+          </div>
+          <article class="pixel-weather-card" data-condition="steady" data-phase="day">
+            <div class="pixel-weather-art">
+              <svg viewBox="0 0 760 420" role="img" aria-labelledby="pixel-scene-title pixel-scene-description" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+                <title id="pixel-scene-title">Pixel-art forest weather in Gdańsk, Matarnia</title>
+                <desc id="pixel-scene-description">A pixel-art forest clearing with houses, an apartment block, a moving Gdańsk route 110 bus, and an airplane. The colors and sky change with the weather and the sun at the measurement time.</desc>
+                <defs>
+                  <pattern id="pixel-dither" width="4" height="4" patternUnits="userSpaceOnUse">
+                    <rect width="1" height="1" fill="#f6edc8" opacity=".42"></rect>
+                    <rect x="2" y="2" width="1" height="1" fill="#f6edc8" opacity=".24"></rect>
+                  </pattern>
+                  <clipPath id="pixel-moon-lit-clip" clipPathUnits="userSpaceOnUse">
+                    <path id="pixel-moon-clip-path"></path>
+                  </clipPath>
+                  <path id="pixel-cloud-left" d="M114 142v-10h6v-6h7v-7h9v-4h10v4h6v5h6v-8h7v-7h10v-4h14v4h8v6h6v8h7v-4h10v4h7v5h9v5h8v5h5v4z"></path>
+                  <path id="pixel-cloud-right" d="M482 166v-8h6v-6h8v-6h8v-4h10v4h6v3h6v-8h7v-6h10v-4h13v4h8v6h5v7h8v-3h9v3h8v5h8v4h10v5h10v4z"></path>
+                  <clipPath id="pixel-cloud-clip">
+                    <use href="#pixel-cloud-left"></use>
+                    <use href="#pixel-cloud-right"></use>
+                  </clipPath>
+                  <g id="pixel-leafy-crown">
+                    <path d="M24 2h13v3h7v4h7v5h5v6h5v9h3v11h-3v8h-6v7h-7v4H36v3H24v-3H13v-4H7v-7H3v-8H0V28h4v-8h5v-6h5V9h6V5h4z" fill="var(--pixel-forest-far)"></path>
+                    <path d="M3 38h7v6h7v5h9v5h11v-4h10v-4h9v-6h8v8h-6v7h-10v4H36v3H24v-3H13v-4H7v-7H3z" fill="var(--pixel-forest)" opacity=".8"></path>
+                    <path d="M9 23h5v-7h9v-5h10v4h5v8h-5v5h-9v3H14v-3H9zm27-11h7v3h6v5h5v8h-5v4H38v-4h-5v-8h3zM6 32h7v-4h8v4h5v8h-5v4H11v-4H6zm24 3h7v-5h10v4h7v8h-6v4H35v-4h-5z" fill="var(--pixel-tree-detail)" opacity=".8"></path>
+                    <path d="M17 17h6v-3h6v3h3v3h-5v3h-8v-2h-4zm22 1h6v3h5v3H38v-3h1zM10 33h9v3h-9zm25 3h9v3h-9z" fill="var(--pixel-ground-light)" opacity=".65"></path>
+                    <path d="M4 35h3v3H4zm19-25h4v2h-4zm30 15h4v3h-4zM15 45h6v2h-6zm30-2h5v2h-5z" fill="var(--pixel-tree-detail)"></path>
+                  </g>
+                </defs>
+                <rect width="760" height="420" fill="var(--pixel-sky)"></rect>
+                <rect class="pixel-sky-band" y="162" width="760" height="68" fill="var(--pixel-sky-band)"></rect>
+                <g class="pixel-stars" fill="#f6edc8">
+                  <rect x="88" y="72" width="4" height="4"></rect><rect x="205" y="48" width="4" height="4"></rect>
+                  <rect x="302" y="94" width="4" height="4"></rect><rect x="494" y="60" width="4" height="4"></rect>
+                  <rect x="682" y="108" width="4" height="4"></rect>
+                  <rect x="31" y="122" width="2" height="2"></rect><rect x="158" y="65" width="2" height="2"></rect>
+                  <rect x="250" y="78" width="2" height="2"></rect><rect x="366" y="40" width="2" height="2"></rect>
+                  <rect x="418" y="109" width="2" height="2"></rect><rect x="565" y="84" width="2" height="2"></rect>
+                  <rect x="623" y="39" width="2" height="2"></rect><rect x="735" y="65" width="2" height="2"></rect>
+                  <rect x="290" y="121" width="2" height="2"></rect><rect x="100" y="32" width="2" height="2"></rect>
+                  <rect x="543" y="42" width="2" height="2"></rect>
+                </g>
+                <g id="pixel-sun" class="pixel-sun" fill="var(--pixel-sun)" transform="translate(380 65)">
+                  <circle r="29" opacity=".13"></circle>
+                  <circle r="25"></circle>
+                  <circle cx="-7" cy="-8" r="8" fill="#fff7d8" opacity=".46"></circle>
+                  <path d="M-15 12h30v2h-30z" fill="var(--pixel-sun-shade)" opacity=".48"></path>
+                </g>
+                <g id="pixel-moon" class="pixel-moon" transform="translate(345 96)">
+                  <circle cx="26" cy="26" r="25" fill="var(--pixel-moon-shadow)"></circle>
+                  <path id="pixel-moon-lit-path" fill="var(--pixel-moon)"></path>
+                  <g class="pixel-moon-craters" clip-path="url(#pixel-moon-lit-clip)" fill="var(--pixel-moon-crater)" opacity=".8">
+                    <circle cx="13" cy="16" r="3.5"></circle><circle cx="34" cy="18" r="2.5"></circle>
+                    <circle cx="21" cy="31" r="4"></circle><circle cx="38" cy="33" r="3"></circle>
+                    <circle cx="15" cy="40" r="2.5"></circle><circle cx="29" cy="10" r="2"></circle>
+                    <circle cx="22" cy="30" r="1.5" fill="var(--pixel-moon-crater-light)"></circle>
+                    <circle cx="37" cy="32" r="1" fill="var(--pixel-moon-crater-light)"></circle>
+                  </g>
+                </g>
+                <g class="pixel-cloud" fill="var(--pixel-cloud)">
+                  <use href="#pixel-cloud-left"></use>
+                  <use href="#pixel-cloud-right"></use>
+                  <g fill="var(--pixel-sky-band)" opacity=".28" clip-path="url(#pixel-cloud-clip)">
+                    <path d="M114 135h10v-4h8v4h7v-4h9v5h13v-4h8v-5h8v4h9v5h15v-4h11v4h12v-3h10v9H114zm37-20h7v5h7v5h8v5h-10v-4h-7v-5h-5zm42 0h8v5h7v5h10v5h-13v-4h-8v-5h-4z"></path>
+                    <path d="M482 160h11v-4h9v4h11v-4h9v-4h8v4h8v4h14v-4h9v4h14v-3h11v9H482zm42-17h7v4h8v5h-10v-4h-5zm28 4h7v4h8v4h-11v-4h-4z"></path>
+                  </g>
+                  <g fill="#fff5de" opacity=".38" clip-path="url(#pixel-cloud-clip)">
+                    <path d="M158 101h7v-4h13v4h7v5h5v5h-8v-4h-7v4h-9v-3h-8zm-25 23h7v-6h8v4h6v5h-8v4h-9v-3h-4zm70-3h8v4h10v4h-13v-3h-5z"></path>
+                    <path d="M521 136h6v-4h12v4h7v5h-7v-3h-8v4h-10zm-21 17h8v-5h8v4h5v4h-9v4h-8v-3h-4zm64-2h10v4h9v4h-13v-4h-6z"></path>
+                  </g>
+                </g>
+                <g class="pixel-plane" fill="var(--pixel-plane)">
+                  <g transform="translate(90 0) scale(-1 1)">
+                    <path d="M6 141h15l9-2h34l11 2h8l6 3-6 3h-8l-13 3H38l-12-3H6z"></path>
+                    <path d="M9 139 7 126h8l18 13z" fill="var(--pixel-plane-tail)"></path>
+                    <path d="M6 146h20l12 4h19l-7 3H37l-12-4H6z" fill="var(--pixel-plane-belly)"></path>
+                    <path d="M39 143h16l-11 7h-8z" fill="var(--pixel-plane-shade)"></path>
+                    <path d="M10 140h13l-7-4h-4z" fill="var(--pixel-plane-tail)"></path>
+                    <path d="M47 147h8l5 5H45z" fill="var(--pixel-plane-shade)"></path>
+                    <circle cx="51" cy="150" r="1.5" fill="var(--pixel-plane-window)"></circle>
+                    <rect x="30" y="140" width="2" height="2" fill="var(--pixel-plane-window)"></rect>
+                    <rect x="35" y="140" width="2" height="2" fill="var(--pixel-plane-window)"></rect>
+                    <rect x="40" y="140" width="2" height="2" fill="var(--pixel-plane-window)"></rect>
+                    <rect x="45" y="140" width="2" height="2" fill="var(--pixel-plane-window)"></rect>
+                    <rect x="50" y="140" width="2" height="2" fill="var(--pixel-plane-window)"></rect>
+                    <rect x="55" y="140" width="2" height="2" fill="var(--pixel-plane-window)"></rect>
+                    <rect x="60" y="140" width="2" height="2" fill="var(--pixel-plane-window)"></rect>
+                    <path d="M77 139h7l5 4h-10z" fill="var(--pixel-plane-window)"></path>
+                    <rect class="pixel-plane-light" x="83" y="142" width="3" height="3" fill="var(--pixel-plane-highlight)"></rect>
+                  </g>
+                </g>
+                <path d="M26 238h4v32h-4zm50 0h4v32h-4zm54 0h4v32h-4zm53 0h4v32h-4zm56 0h4v32h-4zm54 0h4v32h-4zm61 0h4v32h-4zm62 0h4v32h-4zm58 0h4v32h-4zm57 0h4v32h-4zm61 0h4v32h-4zm64 0h4v32h-4zm65 0h4v32h-4z" fill="var(--pixel-tree-trunk)" opacity=".75"></path>
+                <g class="pixel-forest-far" fill="var(--pixel-forest-far)">
+                  <path d="M158 270l27-57 27 57zm109 0 28-61 28 61zm122 0 29-65 29 65zm240 0 29-65 29 65z"></path>
+                  <use href="#pixel-leafy-crown" transform="translate(59 205) scale(-.97 1)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(48 208) scale(.93 .98)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(166 201) scale(-1.06 1.05)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(207 194) scale(1.05 1.12)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(388 190) scale(-1 1.14)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(446 198) scale(.95 1)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(565 210) scale(-1 .96)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(561 190) scale(1.03 1.14)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(754 184) scale(-1 1.27)"></use>
+                </g>
+                <g class="pixel-block">
+                  <rect x="447" y="192" width="51" height="78" fill="var(--pixel-block)"></rect>
+                  <rect x="451" y="183" width="8" height="5" fill="var(--pixel-block-roof)"></rect>
+                  <rect x="483" y="185" width="10" height="3" fill="var(--pixel-block-roof)"></rect>
+                  <rect x="442" y="187" width="61" height="7" fill="var(--pixel-block-roof)"></rect>
+                  <path d="M447 194h3v74h-3zm46 0h5v74h-5zm-43 18h43v2h-43zm0 17h43v2h-43zm0 17h43v2h-43z" fill="var(--pixel-block-roof)" opacity=".3"></path>
+                  <rect x="454" y="201" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="470" y="201" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="486" y="201" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="454" y="218" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="470" y="218" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="486" y="218" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="454" y="235" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="470" y="235" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="486" y="235" width="7" height="8" fill="var(--pixel-block-window)"></rect>
+                  <rect x="470" y="253" width="10" height="17" fill="var(--pixel-block-roof)"></rect>
+                  <path d="M453 209h9v2h-9zm16 0h9v2h-9zm16 0h9v2h-9zm-32 17h9v2h-9zm16 0h9v2h-9zm16 0h9v2h-9zm-32 17h9v2h-9zm16 0h9v2h-9zm16 0h9v2h-9z" fill="var(--pixel-block-roof)" opacity=".7"></path>
+                  <path d="M457.5 201v8m16-8v8m16-8v8m-32 9v8m16-8v8m16-8v8m-32 9v8m16-8v8m16-8v8" fill="none" stroke="var(--pixel-block-roof)" stroke-width=".8" opacity=".65"></path>
+                  <path d="M455 202h2v2h-2zm16 0h2v2h-2zm16 0h2v2h-2zm-32 17h2v2h-2zm16 0h2v2h-2zm16 0h2v2h-2zm-32 17h2v2h-2zm16 0h2v2h-2zm16 0h2v2h-2z" fill="#fff4cb" opacity=".45"></path>
+                  <rect x="472" y="255" width="6" height="7" fill="var(--pixel-block-window)" opacity=".5"></rect>
+                  <rect x="478" y="263" width="1" height="2" fill="var(--pixel-block-window)"></rect>
+                  <path d="M467 269h16v1h-16zm-19-3h17v2h-17zm34 0h15v2h-15z" fill="var(--pixel-block-roof)" opacity=".65"></path>
+                  <path d="M451 196h6v1h-6zm14 0h8v1h-8zm17 17h7v1h-7zm-30 20h6v1h-6zm29 18h7v1h-7z" fill="var(--pixel-block-window)" opacity=".2"></path>
+                </g>
+                <rect y="270" width="760" height="150" fill="var(--pixel-ground)"></rect>
+                <path d="M0 278h154v5H0zm201 24h96v4h-96zm352-17h207v5H553zM88 365h122v5H88zm438 26h178v5H526z" fill="var(--pixel-ground-light)" opacity=".62"></path>
+                <path d="M26 270h4v9h-4zm50 0h4v13h-4zm54 0h4v11h-4zm53 0h4v12h-4zm56 0h4v11h-4zm54 0h4v12h-4zm61 0h4v10h-4zm62 0h4v12h-4zm240 0h4v12h-4zm65 0h4v11h-4z" fill="var(--pixel-tree-trunk)" opacity=".75"></path>
+                <path d="M0 322h760v15H0z" fill="var(--pixel-road)"></path>
+                <path d="M0 322h760v2H0zm0 13h760v2H0z" fill="var(--pixel-road-edge)" opacity=".8"></path>
+                <g fill="var(--pixel-road-line)">
+                  <rect x="20" y="328" width="38" height="3"></rect><rect x="96" y="328" width="38" height="3"></rect>
+                  <rect x="172" y="328" width="38" height="3"></rect><rect x="248" y="328" width="38" height="3"></rect>
+                  <rect x="324" y="328" width="38" height="3"></rect><rect x="400" y="328" width="38" height="3"></rect>
+                  <rect x="476" y="328" width="38" height="3"></rect><rect x="552" y="328" width="38" height="3"></rect>
+                  <rect x="628" y="328" width="38" height="3"></rect><rect x="704" y="328" width="38" height="3"></rect>
+                </g>
+                <g class="pixel-ground-details" fill="var(--pixel-ground-light)">
+                  <rect x="169" y="290" width="12" height="4"></rect><rect x="236" y="344" width="20" height="4"></rect>
+                  <rect x="472" y="311" width="15" height="4"></rect><rect x="302" y="378" width="12" height="4"></rect>
+                  <rect x="658" y="344" width="18" height="4"></rect><rect x="410" y="403" width="25" height="4"></rect>
+                  <rect x="34" y="286" width="3" height="2"></rect><rect x="118" y="310" width="4" height="2"></rect>
+                  <rect x="270" y="284" width="3" height="2"></rect><rect x="334" y="298" width="4" height="2"></rect>
+                  <rect x="604" y="285" width="3" height="2"></rect><rect x="713" y="307" width="4" height="2"></rect>
+                  <rect x="72" y="351" width="3" height="2"></rect><rect x="187" y="388" width="4" height="2"></rect>
+                  <rect x="268" y="356" width="3" height="2"></rect><rect x="354" y="393" width="4" height="2"></rect>
+                  <rect x="462" y="358" width="4" height="2"></rect><rect x="565" y="374" width="3" height="2"></rect>
+                  <rect x="621" y="402" width="4" height="2"></rect><rect x="737" y="383" width="3" height="2"></rect>
+                </g>
+                <g class="pixel-streetlight" transform="translate(220 0)">
+                  <g class="pixel-streetlight-glow">
+                    <path d="M4 270h12l22 52H-18z" fill="var(--pixel-streetlight-glow)" opacity=".12"></path>
+                    <rect x="-21" y="322" width="48" height="4" fill="var(--pixel-streetlight-glow)" opacity=".18"></rect>
+                    <rect x="-12" y="328" width="30" height="3" fill="var(--pixel-streetlight-glow)" opacity=".12"></rect>
+                  </g>
+                  <rect x="-1" y="272" width="3" height="50" fill="var(--pixel-streetlight-post)"></rect>
+                  <rect x="-2" y="269" width="4" height="4" fill="var(--pixel-streetlight-post)"></rect>
+                  <rect x="-2" y="267" width="15" height="2" fill="var(--pixel-streetlight-post)"></rect>
+                  <rect x="10" y="264" width="9" height="5" fill="var(--pixel-streetlight-post)"></rect>
+                  <rect class="pixel-streetlight-lantern" x="12" y="265" width="5" height="2" fill="var(--pixel-streetlight-lantern)"></rect>
+                  <rect x="0" y="276" width="1" height="42" fill="#a8b1a8" opacity=".68"></rect>
+                  <rect x="-4" y="321" width="8" height="2" fill="var(--pixel-streetlight-post)"></rect>
+                </g>
+                <g class="pixel-streetlight" transform="translate(365 0)">
+                  <g class="pixel-streetlight-glow">
+                    <path d="M4 270h12l22 52H-18z" fill="var(--pixel-streetlight-glow)" opacity=".12"></path>
+                    <rect x="-21" y="322" width="48" height="4" fill="var(--pixel-streetlight-glow)" opacity=".18"></rect>
+                    <rect x="-12" y="328" width="30" height="3" fill="var(--pixel-streetlight-glow)" opacity=".12"></rect>
+                  </g>
+                  <rect x="-1" y="272" width="3" height="50" fill="var(--pixel-streetlight-post)"></rect>
+                  <rect x="-2" y="269" width="4" height="4" fill="var(--pixel-streetlight-post)"></rect>
+                  <rect x="-2" y="267" width="15" height="2" fill="var(--pixel-streetlight-post)"></rect>
+                  <rect x="10" y="264" width="9" height="5" fill="var(--pixel-streetlight-post)"></rect>
+                  <rect class="pixel-streetlight-lantern" x="12" y="265" width="5" height="2" fill="var(--pixel-streetlight-lantern)"></rect>
+                  <rect x="0" y="276" width="1" height="42" fill="#a8b1a8" opacity=".68"></rect>
+                  <rect x="-4" y="321" width="8" height="2" fill="var(--pixel-streetlight-post)"></rect>
+                </g>
+                <g class="pixel-house-far">
+                  <rect x="384" y="246" width="38" height="24" fill="var(--pixel-house-far)"></rect>
+                  <path d="M410 229h5v11h-5z" fill="var(--pixel-roof-far)"></path>
+                  <path d="m378 248 25-22 25 22z" fill="var(--pixel-roof-far)"></path>
+                  <rect x="390" y="254" width="7" height="7" fill="var(--pixel-window)"></rect>
+                  <rect x="408" y="254" width="7" height="7" fill="var(--pixel-window)"></rect>
+                  <path d="M382 248h42v2h-42zm4-4h34v2h-34z" fill="var(--pixel-roof-far)" opacity=".72"></path>
+                  <rect x="391" y="255" width="2" height="2" fill="#fff4cb" opacity=".7"></rect>
+                  <rect x="409" y="255" width="2" height="2" fill="#fff4cb" opacity=".7"></rect>
+                  <rect x="384" y="266" width="38" height="2" fill="var(--pixel-roof-far)" opacity=".32"></rect>
+                  <path d="M384 249h38v2h-38zm3 14h12v1h-12zm19 0h12v1h-12zm-23 6h40v2h-40z" fill="var(--pixel-roof-far)" opacity=".65"></path>
+                  <path d="M393 254v7m-3-3h7m14-4v7m-3-3h7" fill="none" stroke="var(--pixel-roof-far)" stroke-width="1" opacity=".7"></path>
+                  <path d="M391 240h9v1h-9zm13-5h7v1h-7zm-14 3h5v1h-5z" fill="var(--pixel-house-far)" opacity=".55"></path>
+                </g>
+                <g class="pixel-cabin">
+                  <rect x="510" y="230" width="66" height="39" fill="var(--pixel-house)"></rect>
+                  <path d="M560 204h7v18h-7z" fill="var(--pixel-roof-far)"></path>
+                  <path d="M558 203h11v3h-11z" fill="var(--pixel-roof)"></path>
+                  <path d="m500 232 43-34 43 34z" fill="var(--pixel-roof)"></path>
+                  <rect x="522" y="243" width="13" height="12" fill="var(--pixel-window)"></rect>
+                  <rect x="550" y="242" width="12" height="27" fill="var(--pixel-window)"></rect>
+                  <path d="M509 228h68v2h-68zm7-6h54v2h-54zm9-7h36v2h-36z" fill="var(--pixel-roof-far)" opacity=".74"></path>
+                  <rect x="524" y="244" width="6" height="2" fill="#fff4cb" opacity=".72"></rect>
+                  <rect x="552" y="243" width="5" height="2" fill="#fff4cb" opacity=".72"></rect>
+                  <rect x="510" y="232" width="2" height="36" fill="var(--pixel-roof-far)" opacity=".36"></rect>
+                  <rect x="544" y="257" width="2" height="12" fill="var(--pixel-roof-far)" opacity=".55"></rect>
+                  <path d="M509 231h68v3h-68zm-1 36h70v3h-70zm12-11h17v2h-17zm28 11h16v3h-16z" fill="var(--pixel-roof-far)" opacity=".75"></path>
+                  <path d="M528 243v12m-6-6h13" fill="none" stroke="var(--pixel-roof-far)" stroke-width="1" opacity=".8"></path>
+                  <path d="M552 246h8v8h-8zm0 11h8v8h-8z" fill="var(--pixel-roof-far)" opacity=".22"></path>
+                  <rect x="559" y="256" width="1.5" height="2" fill="var(--pixel-roof-far)"></rect>
+                  <path d="M515 238h8v1h-8zm24 2h5v1h-5zm29 7h5v1h-5zm-52 15h7v1h-7z" fill="var(--pixel-roof-far)" opacity=".35"></path>
+                  <path d="M525 218h8v1h-8zm13-5h7v1h-7zm11 8h9v1h-9zm-24 5h10v1h-10zm17 0h8v1h-8zm18 0h8v1h-8z" fill="var(--pixel-house)" opacity=".45"></path>
+                </g>
+                <g class="pixel-house-near">
+                  <rect x="600" y="253" width="76" height="49" fill="var(--pixel-house-far)"></rect>
+                  <path d="M654 225h7v18h-7z" fill="var(--pixel-roof)"></path>
+                  <path d="M652 224h11v3h-11z" fill="var(--pixel-roof-far)"></path>
+                  <path d="m590 256 48-38 48 38z" fill="var(--pixel-roof-far)"></path>
+                  <rect x="611" y="266" width="12" height="11" fill="var(--pixel-window)"></rect>
+                  <rect x="644" y="265" width="14" height="37" fill="var(--pixel-roof)"></rect>
+                  <path d="M598 253h80v2h-80zm8-6h64v2h-64zm11-7h42v2h-42z" fill="var(--pixel-roof)" opacity=".6"></path>
+                  <rect x="613" y="267" width="5" height="2" fill="#fff4cb" opacity=".72"></rect>
+                  <rect x="602" y="260" width="2" height="40" fill="var(--pixel-roof)" opacity=".36"></rect>
+                  <rect x="648" y="269" width="2" height="30" fill="var(--pixel-roof-far)" opacity=".5"></rect>
+                  <path d="M599 255h78v3h-78zm-1 45h80v3h-80zm11-22h16v2h-16zm33 22h18v3h-18z" fill="var(--pixel-roof-far)" opacity=".75"></path>
+                  <path d="M617 266v11m-6-6h12" fill="none" stroke="var(--pixel-roof-far)" stroke-width="1" opacity=".8"></path>
+                  <path d="M647 268h8v10h-8zm0 13h8v14h-8z" fill="var(--pixel-roof-far)" opacity=".45"></path>
+                  <rect x="654" y="283" width="1.5" height="2" fill="var(--pixel-window)"></rect>
+                  <path d="M605 283h8v1h-8zm14 5h7v1h-7zm13-25h7v1h-7zm30 15h8v1h-8zm-53 16h6v1h-6zm56-1h7v1h-7z" fill="var(--pixel-roof)" opacity=".45"></path>
+                  <path d="M624 239h8v1h-8zm13-6h8v1h-8zm12 9h9v1h-9zm-32 8h9v1h-9zm15 0h8v1h-8zm16 0h9v1h-9zm15 0h6v1h-6z" fill="var(--pixel-house-far)" opacity=".5"></path>
+                </g>
+                <g class="pixel-bus" role="img" aria-label="Gdańsk city bus, route 110">
+                  <title>Gdańsk city bus · route 110</title>
+                  <g class="pixel-bus-headlight-glow">
+                    <path d="M76 321 118 312v20z" fill="var(--pixel-bus-headlight)" opacity=".34"></path>
+                    <path d="M76 327 107 324v13z" fill="var(--pixel-bus-headlight)" opacity=".23"></path>
+                  </g>
+                  <path d="M2 308h70l5 2 2 4v17l-3 2H2l-2-2v-21z" fill="var(--pixel-bus-red)"></path>
+                  <path d="M1 309h74l2 2H1zm0 16h77v4H1z" fill="var(--pixel-bus)"></path>
+                  <path d="M5 307h8l2 1H4zm24-1h14l2 2H27z" fill="var(--pixel-bus)"></path>
+                  <path d="M1 313h75l2 2v10H1z" fill="var(--pixel-bus-display)"></path>
+                  <path d="M2 314h4v10H2zm14 0h8v10h-8zm9 0h8v10h-8zm18 0h8v10h-8zm9 0h8v10h-8zm17 0h6l2 2v8h-8z" fill="var(--pixel-bus-window)"></path>
+                  <path d="M3 315h2v1H3zm14 0h6v1h-6zm9 0h6v1h-6zm18 0h6v1h-6zm9 0h6v1h-6zm17 0h4v1h-4z" fill="#dbe7dc" opacity=".5"></path>
+                  <path d="M7 313h8v19H7zm27 0h8v19h-8zm27 0h7v19h-7z" fill="var(--pixel-bus-display)"></path>
+                  <path d="M8 314h3v14H8zm4 0h2v14h-2zm23 0h3v14h-3zm4 0h2v14h-2zm23 0h2v14h-2zm3 0h2v14h-2z" fill="var(--pixel-bus-window)"></path>
+                  <path d="m9 320 2 2m25-2 2 2m27-2 2 2" fill="none" stroke="#d4b768" stroke-width=".6"></path>
+                  <path d="M2 311h75v1H2z" fill="var(--pixel-bus-red)"></path>
+                  <rect x="52" y="306.5" width="16" height="6.5" rx=".7" fill="var(--pixel-bus-display)"></rect>
+                  <text x="60" y="311.8" text-anchor="middle" font-family="monospace" font-size="5.5" font-weight="700" fill="var(--pixel-bus-route)">110</text>
+                  <rect x="46" y="309" width="2" height="2" fill="#5986a3"></rect>
+                  <path d="M1 331h78v2H1z" fill="var(--pixel-bus-red)"></path>
+                  <circle cx="20" cy="332" r="4.8" fill="var(--pixel-wheel)"></circle>
+                  <circle cx="57" cy="332" r="4.8" fill="var(--pixel-wheel)"></circle>
+                  <circle cx="20" cy="332" r="2.9" fill="#9ca9a8"></circle>
+                  <circle cx="57" cy="332" r="2.9" fill="#9ca9a8"></circle>
+                  <circle cx="20" cy="332" r="1.5" fill="var(--pixel-wheel)"></circle>
+                  <circle cx="57" cy="332" r="1.5" fill="var(--pixel-bus-red)"></circle>
+                  <path d="M2 329h2v1H2zm72-1h3v2h-3z" fill="var(--pixel-bus-light)" opacity=".68"></path>
+                  <g class="pixel-bus-headlight-glow">
+                    <rect x="76" y="321" width="2" height="2" fill="var(--pixel-bus-headlight)"></rect>
+                    <rect x="75" y="328" width="3" height="2" fill="var(--pixel-bus-headlight)"></rect>
+                  </g>
+                </g>
+                <g class="pixel-forest-near" fill="var(--pixel-forest)">
+                  <g fill="var(--pixel-tree-trunk)">
+                    <path d="M34 328h9v78l7 10v4H26v-4l8-10zm70 16h8v64l6 8v4H98v-4l6-8zm555-12h9v74l7 10v4h-23v-4l7-10zm58 8h9v67l8 9v4h-24v-4l7-9z"></path>
+                    <path d="m35 367-12-11v-6l12 10zm7 12 13-13v-6l-13 12zm63-3-10-10v-5l10 9zm6 12 10-10v-5l-10 9zm549-17-12-12v-5l12 10zm7 10 13-13v-6l-13 12zm51-8-12-12v-5l12 10zm7 12 13-13v-6l-13 12z"></path>
+                  </g>
+                  <path d="M35 354h3v48h-3zm70 24h3v29h-3zm555-20h3v44h-3zm58 21h3v25h-3z" fill="var(--pixel-tree-bark)" opacity=".7"></path>
+                  <use href="#pixel-leafy-crown" transform="translate(5 287) scale(1.04)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(140 306) scale(-1 1)"></use>
+                  <use href="#pixel-leafy-crown" transform="translate(630 296) scale(1.03)"></use>
+                  <path d="M721 282l12 26h-5l15 23h-6l16 23h-6l13 13h-76l12-13h-6l16-23h-6l15-23h-5z"></path>
+                  <g fill="var(--pixel-tree-detail)" opacity=".56">
+                    <path d="M716 301h7v3h-7zm-7 14h13v3h-13zm15 10h9v3h-9zm-22 12h15v3h-15zm19 12h14v3h-14zm-25 9h13v3h-13z"></path>
+                  </g>
+                </g>
+                <g class="pixel-rain" fill="var(--pixel-rain)">
+                  <rect x="145" y="151" width="7" height="24"></rect><rect x="185" y="151" width="7" height="24"></rect>
+                  <rect x="225" y="151" width="7" height="24"></rect><rect x="516" y="174" width="7" height="24"></rect>
+                  <rect x="556" y="174" width="7" height="24"></rect><rect x="596" y="174" width="7" height="24"></rect>
+                </g>
+                <rect width="760" height="420" fill="url(#pixel-dither)" opacity=".36"></rect>
+              </svg>
+              <div class="pixel-weather-overlay">
+                <div class="pixel-weather-location">
+                  <span>Gdańsk · Matarnia</span>
+                  <span id="pixel-condition-label">Reading station trend…</span>
+                </div>
+                <p class="pixel-weather-temperature"><strong id="pixel-temperature">--</strong><span>°C</span></p>
+              </div>
+            </div>
+            <div class="pixel-history" id="pixel-history" hidden>
+              <div class="pixel-history-heading">
+                <span>Temperature · 24 hours</span>
+                <span>Hourly station readings</span>
+              </div>
+              <svg id="pixel-temperature-history" viewBox="0 0 760 100" role="img" aria-label="Hourly temperature readings over the last 24 hours">
+                <path class="pixel-history-grid" d="M16 13H744M16 46H744M16 79H744"></path>
+              </svg>
+              <div class="pixel-history-axis" aria-hidden="true">
+                <span>24 h ago</span><span>12 h</span><span>Now</span>
+              </div>
+            </div>
+            <div class="pixel-weather-caption" aria-live="polite">
+              <p id="pixel-outlook-summary">Waiting for enough station readings to estimate a short-term trend.</p>
+              <p id="pixel-outlook-detail" class="pixel-outlook-detail">This is an indication, not a forecast: the station measures temperature, humidity and pressure, but not rain or wind.</p>
+              <p id="pixel-moon-phase" class="pixel-moon-phase">Moon phase · waiting for station time</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
       <section class="project-hero" aria-labelledby="project-title">
         <div class="project-intro">
-          <p class="project-eyebrow">Personal project <span>·</span> Embedded systems</p>
           <h1 id="project-title">A weather station<br>powered by <em>the sun.</em></h1>
           <p class="project-summary">Designed and built by me from the weather-sealed enclosure and electronics to the ESP32 firmware and Debian-based Proxmox home server. The ESP32 collects data from a BME680 sensor and reports it every 30 minutes to a Python server using Flask and a database.</p>
           <a class="project-back-link" href="../">← Back to portfolio</a>
