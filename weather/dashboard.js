@@ -8,6 +8,8 @@
     pressure: { digits: 1, unit: "hPa" },
     battery: { digits: 2, unit: "V" }
   };
+  const messages = () => window.WeatherMessages[window.SiteLanguage.current];
+  const localizeNumber = (text) => window.SiteLanguage.current === "pl" ? text.replace(".", ",") : text;
   const stationLocation = { latitude: 54.38, longitude: 18.46 };
   const snapshotLabel = document.querySelector(".snapshot-label");
   const snapshotText = document.querySelector(".snapshot-text");
@@ -29,7 +31,7 @@
   }
 
   function formatValue(value, field) {
-    return Number(value).toFixed(fields[field].digits);
+    return localizeNumber(Number(value).toFixed(fields[field].digits));
   }
 
   function updateCurrentReadings(reading) {
@@ -79,19 +81,10 @@
     const age = ((Date.parse(timestamp) - knownNewMoon) % synodicMonth + synodicMonth) % synodicMonth;
     const fraction = age / synodicMonth;
     const phaseIndex = Math.floor((fraction * 8 + 0.5) % 8);
-    const phaseNames = [
-      "New moon",
-      "Waxing crescent",
-      "First quarter",
-      "Waxing gibbous",
-      "Full moon",
-      "Waning gibbous",
-      "Last quarter",
-      "Waning crescent"
-    ];
+    const name = messages().moonPhases[phaseIndex];
 
-    pixelMoonPhase.textContent = `Moon phase · ${phaseNames[phaseIndex]}`;
-    return { name: phaseNames[phaseIndex], fraction };
+    pixelMoonPhase.textContent = messages().moonPhase(name);
+    return { name, fraction };
   }
 
   function updateSolarScene(timestamp) {
@@ -100,7 +93,7 @@
     const sunrise = solarEventTimestamp(timestamp, true);
     const sunset = solarEventTimestamp(timestamp, false);
     if (sunrise === null || sunset === null) {
-      return { phase: "day", light: "Day", moon: moonPhase, sun: { x: 115, y: 38 } };
+      return { phase: "day", light: messages().light.day, moon: moonPhase, sun: { x: 115, y: 38 } };
     }
 
     const hour = 60 * 60 * 1000;
@@ -121,46 +114,39 @@
     return {
       phase,
       sun: { x: 90 + sunlightProgress * 60, y: 74 - Math.sin(sunlightProgress * Math.PI) * 36 },
-      light: {
-        dawn: "Sunrise",
-        day: "Day",
-        sunset: "Sunset",
-        dusk: "Twilight",
-        night: "Night"
-      }[phase],
+      light: messages().light[phase],
       moon: moonPhase
     };
   }
 
   // Thresholds favour catching rain over avoiding false alarms: at 40%, about half of the alerts verify.
   function describeOutlook(outlook, temperature) {
+    const copy = messages();
     const percent = (value) => `${Math.round(value * 100)}%`;
     const snow = temperature <= 1;
-    const precipitation = snow ? "Snow" : "Rain";
+    const now = percent(outlook.rainNow);
+    const next = percent(outlook.rainNext);
 
     let sky = outlook.cloud >= 0.5 ? 2 : outlook.cloud >= 0.25 ? 1 : 0;
     if (outlook.panelCharging) sky = Math.max(0, sky - 1);
-    const skyText = ["mostly clear", "partly cloudy", "overcast"][sky];
 
     let condition = ["clear", "partly", "cloudy"][sky];
-    let label = ["Mostly clear", "Partly cloudy", "Overcast"][sky];
-    let summary = `${precipitation} looks unlikely in the next 3 hours (${percent(outlook.rainNext)} chance).`;
+    let label = copy.sky[sky];
+    let summary = copy.unlikelySummary(snow, next);
     if (outlook.rainNow >= 0.45) {
       condition = snow ? "snow" : "rain";
-      label = `${precipitation} likely`;
-      summary = `It may be ${snow ? "snowing" : "raining"} right now (${percent(outlook.rainNow)}), with a ${percent(outlook.rainNext)} chance of ${snow ? "snow" : "rain"} in the next 3 hours.`;
+      label = copy.likely(snow);
+      summary = copy.nowSummary(snow, now, next);
     } else if (outlook.rainNext >= 0.4) {
       condition = "rain-risk";
-      label = `${precipitation} possible soon`;
-      summary = `${precipitation} is possible in the next 3 hours (${percent(outlook.rainNext)} chance).`;
+      label = copy.possibleSoon(snow);
+      summary = copy.possibleSummary(snow, next);
     } else if (outlook.rainNext >= 0.25) {
-      summary = `Probably dry for the next 3 hours, but some ${snow ? "snow" : "rain"} cannot be ruled out (${percent(outlook.rainNext)} chance).`;
+      summary = copy.unsureSummary(snow, next);
     }
 
-    const signed = (value) => `${value < 0 ? "−" : "+"}${Math.abs(value).toFixed(1)}`;
-    const detail = `Sky: probably ${skyText}${outlook.panelCharging ? ", the solar panel is charging" : ""}. ` +
-      `Over 3 hours: pressure ${signed(outlook.pressureChange)} hPa, humidity ${signed(outlook.humidityChange)}%. ` +
-      "Estimated from station readings; rain and cloud are not measured directly.";
+    const signed = (value) => localizeNumber(`${value < 0 ? "−" : "+"}${Math.abs(value).toFixed(1)}`);
+    const detail = copy.detail(sky, outlook.panelCharging, signed(outlook.pressureChange), signed(outlook.humidityChange));
     return { condition, label, summary, detail };
   }
 
@@ -169,12 +155,7 @@
     const outlook = window.WeatherOutlook.predict(history, latest);
     const { condition, label, summary, detail } = outlook
       ? describeOutlook(outlook, latest.temperature)
-      : {
-        condition: "partly",
-        label: "Not enough data",
-        summary: "Not enough station readings to estimate the next three hours.",
-        detail: "The estimate needs about 13 hours of readings without long gaps."
-      };
+      : { condition: "partly", ...messages().noEstimate };
 
     window.PixelWeatherScene.update({
       condition,
@@ -187,7 +168,7 @@
     pixelTemperature.textContent = formatValue(latest.temperature, "temperature");
     pixelOutlookSummary.textContent = summary;
     pixelOutlookDetail.textContent = detail;
-    pixelScene.setAttribute("aria-label", `${light} forest scene at the measurement time. Station estimate: ${label.toLowerCase()}. Moon phase: ${moon.name}. Rain and cloud are not measured directly.`);
+    pixelScene.setAttribute("aria-label", messages().scene(light, label, moon.name));
   }
 
   function updatePixelTemperatureHistory(history, latest) {
@@ -266,19 +247,54 @@
     } else if (marker) {
       marker.remove();
     }
-    svg.setAttribute("aria-label", `${field} trend over the last 24 hours`);
-    panel.querySelector(".range-min").textContent = `Min ${formatValue(minimum, field)} ${fields[field].unit}`;
-    panel.querySelector(".range-max").textContent = `Max ${formatValue(maximum, field)} ${fields[field].unit}`;
+    svg.setAttribute("aria-label", messages().chart[field]);
+    panel.querySelector(".range-min").textContent = `${messages().minimum} ${formatValue(minimum, field)} ${fields[field].unit}`;
+    panel.querySelector(".range-max").textContent = `${messages().maximum} ${formatValue(maximum, field)} ${fields[field].unit}`;
   }
 
   function displayUpdateTime(timestamp) {
-    return new Date(timestamp).toLocaleTimeString("en-GB", {
+    return new Date(timestamp).toLocaleTimeString(window.SiteLanguage.current === "pl" ? "pl-PL" : "en-GB", {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
       timeZone: "Europe/Warsaw",
       timeZoneName: "short"
     });
+  }
+
+  let readings = null; // the last valid response
+  let failed = false;
+
+  function renderReadings({ latest, history }) {
+    updateCurrentReadings(latest);
+    Object.keys(fields).forEach((field) => updateChart(field, history));
+    updatePixelOutlook(latest, history);
+    updatePixelTemperatureHistory(history, latest);
+    snapshotLabel.classList.remove("is-error");
+    snapshotLabel.classList.add("is-live");
+    snapshotText.textContent = messages().latestReading(displayUpdateTime(latest.time));
+    telemetryNote.textContent = messages().liveNote;
+  }
+
+  function renderFailure() {
+    const copy = messages().failure;
+    snapshotLabel.classList.remove("is-live");
+    snapshotLabel.classList.add("is-error");
+    snapshotText.textContent = copy.snapshot;
+    window.PixelWeatherScene.update({ condition: "partly", phase: "day", intensity: 0, sun: { x: 115, y: 38 } });
+    pixelMoonPhase.textContent = messages().moonUnavailable;
+    pixelConditionLabel.textContent = copy.label;
+    pixelTemperature.textContent = "--";
+    pixelOutlookSummary.textContent = copy.summary;
+    pixelOutlookDetail.textContent = copy.detail;
+    pixelScene.setAttribute("aria-label", copy.scene);
+    pixelHistoryPanel.hidden = true;
+    telemetryNote.textContent = copy.note;
+  }
+
+  function render() {
+    if (readings) renderReadings(readings);
+    if (failed) renderFailure();
   }
 
   async function refreshDashboard() {
@@ -301,31 +317,17 @@
         .sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
       if (history.length === 0) throw new Error("Weather API returned no valid history");
 
-      updateCurrentReadings(payload.latest);
-      Object.keys(fields).forEach((field) => updateChart(field, history));
-      updatePixelOutlook(payload.latest, history);
-      updatePixelTemperatureHistory(history, payload.latest);
-      snapshotLabel.classList.remove("is-error");
-      snapshotLabel.classList.add("is-live");
-      snapshotText.textContent = `Latest reading · ${displayUpdateTime(payload.latest.time)}`;
-      telemetryNote.textContent = "Live readings from the station. The dashboard refreshes automatically and displays the most recent 24 hours.";
+      readings = { latest: payload.latest, history };
+      failed = false;
+      render();
     } catch (error) {
-      snapshotLabel.classList.remove("is-live");
-      snapshotLabel.classList.add("is-error");
-      snapshotText.textContent = "Live data unavailable · showing sample snapshot";
-      window.PixelWeatherScene.update({ condition: "partly", phase: "day", intensity: 0, sun: { x: 115, y: 38 } });
-      pixelMoonPhase.textContent = "Moon phase unavailable";
-      pixelConditionLabel.textContent = "Station data unavailable";
-      pixelTemperature.textContent = "--";
-      pixelOutlookSummary.textContent = "A weather trend could not be estimated because live readings are unavailable.";
-      pixelOutlookDetail.textContent = "No external weather forecast is used.";
-      pixelScene.setAttribute("aria-label", "Forest scene. Weather station readings are unavailable; no forecast is shown.");
-      pixelHistoryPanel.hidden = true;
-      telemetryNote.textContent = "The live endpoint could not be reached. Values and charts shown are the sample snapshot.";
+      failed = true;
+      render();
       console.error("Could not refresh the weather dashboard:", error);
     }
   }
 
+  document.addEventListener("site-language-change", render);
   refreshDashboard();
   window.setInterval(refreshDashboard, 5 * 60 * 1000);
 })();

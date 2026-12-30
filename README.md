@@ -25,6 +25,7 @@ Open [http://localhost:4173](http://localhost:4173) in a browser. Stop the serve
 - `scripts/index.js` — career timeline, navigation state, and theme toggle
 - `weather/` — weather station page; `outlook-model.js` estimates rain and cloud from station readings, `scene.js` and `scene-vehicles.js` draw the pixel-art scene
 - `tools/train_outlook.py` — retrains the outlook model from public airport weather reports
+- `scripts/language.js` — English/Polish switch and Polish translations of the static copy
 - `assets/` — image assets
 - `CNAME` — custom domain used by GitHub Pages
 
